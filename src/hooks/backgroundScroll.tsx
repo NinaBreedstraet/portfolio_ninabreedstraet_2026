@@ -14,30 +14,33 @@ export default function ScrollBackground() {
   const backgroundColor = useTransform(
     scrollYProgress,
     [0, 0.1, 0.5, 1],
-    ["#ffdaedff", "#fff700ff", "#ff0000", "#0000ff"]
+    ["#ffdaedff", "#fff700ff", "#ff0000", "#0000ff"],
   );
 
   return (
-    <AnimatePresence mode="wait">
+    <>
       <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.4 }}
-        style={{ position: "absolute", width: "100.2%", margin: "-1%" }}
-      >
+        style={{
+          backgroundColor,
+          position: "fixed",
+          inset: 0,
+          zIndex: -1,
+        }}
+      />
+
+      <AnimatePresence mode="wait">
         <motion.div
-          style={{
-            backgroundColor,
-            minHeight: "800vh",
-            width: "100%",
-          }}
+          key={location.pathname}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{ width: "100%" }}
         >
           <Navigation />
           <Outlet />
         </motion.div>
-      </motion.div>
-    </AnimatePresence>
+      </AnimatePresence>
+    </>
   );
 }

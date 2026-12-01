@@ -53,6 +53,14 @@
     "content": "This assignment was from my first year at Luca School of Arts, where we were tasked with designing a vinyl cover for one of the albums from a provided list. I chose 'Music for Commercials' by Yasuaki Shimizu, an album originally created for Japanese TV commercials.<br /> <br /> For inspiration, I delved into vintage Japanese commercials, which are known for their vibrant and colourful aesthetic. During my research, I also discovered tiny smiley faces in Japanese signage, which was a fun addition to my design. Overall, designing this vinyl was a fun experience, full of creativity and exploration."
   },
   {
+    "title": "Stage",
+    "img": [],
+    "video": ["/Images/DC1_2.mp4", "/Images/DC1_3.mp4", "/Images/DC1_4.mp4"],
+    "id": "styles.stage",
+    "genre": "digital",
+    "content": "In my final year of Multimedia and Creative Technology, I did an internship at Different Class. I created a marketing campaign from scratch: I wrote the script, filmed and edited the videos, and analyzed the results on Meta. The campaign aimed to raise awareness of Different Class, so I reached out to several members and made videos about their experiences with their subscription."
+  },
+  {
     "title": "Stuk",
     "img": [
       "/Images/Stuk1.png",
@@ -88,6 +96,14 @@
     "id": "styles.hekerock",
     "genre": "publications",
     "content": "This was one of my first real-world assignments! :) Chiro Hekeko holds an annual contest for the graphic design of their festival, and I decided to submit my design—and ended up winning. <br /> <br /> Hekeko stands for Heverlee, Kessel-Lo, and Korbeek-Lo, so I incorporated the geographical borders of these areas into the poster and added a 3D effect to make them stand out. Once I had the concept in place, I experimented with the layout, and that's how the final design came together!"
+  },
+  {
+    "title": "Stage2",
+    "img": [],
+    "video": ["/Images/DC2_5.mp4", "/Images/DC2_6.mp4", "/Images/DC2_7.mp4"],
+    "id": "styles.stageTwee",
+    "genre": "digital",
+    "content": "After my internship, I got the chance to create the 'Plus One' campaign as a freelancer. The campaign promotes Different Class by letting members bring a plus-one. For it, I went to Doel Festival and filmed duos answering fun questions about their relationship. This is the result. <br /> Besides the marketing campaigns, I help create the content they usually share, such as agenda overviews, carousels about artists, and more."
   },
   {
     "title": "IntMotion",

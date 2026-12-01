@@ -25,8 +25,11 @@ const Navigation = () => {
         <motion.img
           src="/Images/stars.png"
           style={{
-            width: "15%",
-            top: "30%",
+            width: "60px",
+            height: "auto",
+            cursor: "pointer",
+            paddingLeft: "20%",
+            paddingRight: "20%",
           }}
           ref={arrowRef}
           alt=""
@@ -36,23 +39,27 @@ const Navigation = () => {
           <motion.img
             src="/Images/user2.png"
             style={{
-              width: "13%",
+              width: "50px",
               height: "auto",
               cursor: "pointer",
+              paddingLeft: "20%",
+              paddingRight: "20%",
             }}
             alt=""
           ></motion.img>
         </a>
         <motion.img
           src="/Images/pixelArrow.png"
-          style={{
-            width: "8%",
-            cursor: "pointer",
-          }}
           ref={arrowRef}
           alt=""
           animate={{ rotate: isOpen ? 0 : 180 }}
           onClick={() => setIsOpen((prev) => !prev)}
+          style={{
+            width: "35px",
+            height: "auto",
+            cursor: "pointer",
+            marginLeft: "25%",
+          }}
         />
         <DropdownMenu isVisible={isOpen} />
       </motion.div>
