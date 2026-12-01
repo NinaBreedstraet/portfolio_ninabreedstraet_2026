@@ -10,73 +10,52 @@
 
 @font-face {
   font-family: "Italic";
-  src: url("../Fonts/FT88-Italic.otf") format("truetype");
+  src: url("../Fonts/FT88-Italic.otf") format("opentype");
 }
+
+$mobile: 768px;
+$small: 480px;
 
 .nav {
-  height: 10%;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   position: fixed;
-  z-index: 1000;
   top: 0;
   left: 0;
-  background-color: transparent;
-}
-
-.rechts {
+  width: 100%;
+  z-index: 1000;
+  box-sizing: border-box;
   display: flex;
   flex-direction: row;
-  height: 3rem;
   align-items: center;
-  justify-content: flex-end;
-  padding: 30px;
-  gap: 9%;
-  width: 30%;
-}
+  justify-content: space-between;
+  gap: 1rem;
+  // geen linker padding: de tekst staat tegen de rand en wordt
+  // verplaatst via margin-left op .head (zoals origineel)
+  padding: 0.5rem 2rem 0.5rem 0;
+  background-color: transparent;
 
-.dropdown {
-  top: 100%;
-  left: 50%;
-  border: 1px solid #ddd;
-  padding: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-
-  a {
-    display: relative;
-  }
-
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    li {
-      padding: 8px 12px;
-      background-color: white;
-
-      cursor: pointer;
-    }
+  @media (max-width: $mobile) {
+    padding: 0.5rem 1rem 0.5rem 0;
   }
 }
 
+// Linkse tekst: zoals origineel
 .links {
   height: 3rem;
   align-items: center;
   justify-content: flex-end;
   padding: 30px;
   margin-right: 45px;
-}
 
-a {
-  text-decoration: none;
-  color: grey;
+  @media (max-width: $mobile) {
+    padding: 15px;
+    margin-right: 20px;
+    flex: 1;
+  }
 
-  &:hover {
-    color: black;
+  @media (max-width: $small) {
+    padding: 10px;
+    margin-right: 10px;
+    flex: 1;
   }
 }
 
@@ -86,55 +65,134 @@ a {
   padding: 0%;
   font-family: "Helvetica";
   color: black;
-}
 
-@media only screen and (max-width: 768px) {
-  .nav {
-    height: 8%;
-    min-height: 60px;
-  }
-
-  .rechts {
-    padding: 15px;
-    width: auto;
-    gap: 10px;
-    flex: 1;
-    justify-content: flex-end;
-  }
-
-  .links {
-    padding: 15px;
-    margin-right: 20px;
-    flex: 1;
-  }
-
-  .head {
+  @media (max-width: $mobile) {
     font-size: 14px;
     margin-left: 3%;
   }
-}
 
-@media only screen and (max-width: 480px) {
-  .nav {
-    height: auto;
-    min-height: 50px;
-  }
-
-  .rechts {
-    padding: 10px;
-    width: auto;
-    gap: 5px;
-    flex: 1;
-  }
-
-  .links {
-    padding: 10px;
-    margin-right: 10px;
-    flex: 1;
-  }
-
-  .head {
+  @media (max-width: $small) {
     font-size: 12px;
     margin-left: 2%;
+  }
+}
+
+.rechts {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 1.5rem;
+
+  @media (max-width: $mobile) {
+    gap: 0.5rem;
+  }
+}
+
+.stars {
+  width: 60px;
+  height: auto;
+  cursor: pointer;
+
+  @media (max-width: $mobile) {
+    width: 36px;
+  }
+
+  @media (max-width: $small) {
+    display: none; // decoratief, bespaart ruimte
+  }
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.user {
+  width: 50px;
+  height: auto;
+
+  @media (max-width: $mobile) {
+    width: 32px;
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arrow {
+  width: 35px;
+  height: auto;
+
+  @media (max-width: $mobile) {
+    width: 24px;
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  background-color: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      background-color: white;
+      cursor: pointer;
+
+      a {
+        display: block;
+        padding: 12px;
+      }
+    }
+  }
+
+  @media (max-width: $mobile) {
+    position: fixed;
+    top: 3.5rem; // pas aan naar de werkelijke hoogte van je nav
+    left: 0;
+    right: 0;
+    min-width: 0;
+    border-left: none;
+    border-right: none;
+    max-height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+
+    ul li a {
+      padding: 14px 16px; // groter aanraakvlak
+    }
+  }
+}
+
+a {
+  text-decoration: none;
+  color: grey;
+
+  &:hover {
+    color: black;
   }
 }

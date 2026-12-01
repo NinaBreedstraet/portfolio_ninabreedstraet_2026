@@ -1,68 +1,75 @@
 import { motion } from "framer-motion";
 import styles from "./Navigation.module.scss";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useBlurOut } from "../../hooks/blurEffect";
 import DropdownMenu from "../Menu/menu.tsx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useArrowAnimation from "../../hooks/arrowAnimation.tsx";
 
 const Navigation = () => {
   const { ref, textColor } = useBlurOut();
   const { arrowRef, angle } = useArrowAnimation();
   const [isOpen, setIsOpen] = useState(false);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  // Sluit menu bij route-wissel
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  // Sluit menu bij klik/tik buiten de navigatie
+  useEffect(() => {
+    if (!isOpen) return;
+    const handler = (e: PointerEvent) => {
+      if (rightRef.current && !rightRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
+  }, [isOpen]);
 
   return (
     <nav className={styles.nav}>
-      <motion.div className={styles.links}>
+      <div className={styles.links}>
         <Link to="/home" className={styles.head}>
           <motion.div ref={ref} style={{ color: textColor }}>
             Nina Breedstraet
           </motion.div>
         </Link>
-      </motion.div>
+      </div>
 
-      <motion.div className={styles.rechts} style={{ zIndex: 999 }} ref={ref}>
+      <div className={styles.rechts} ref={rightRef}>
         <motion.img
           src="/Images/stars.png"
-          style={{
-            width: "60px",
-            height: "auto",
-            cursor: "pointer",
-            paddingLeft: "20%",
-            paddingRight: "20%",
-          }}
+          className={styles.stars}
           ref={arrowRef}
           alt=""
           animate={{ rotate: angle }}
-        ></motion.img>
-        <a href="/about" className={styles.about}>
-          <motion.img
-            src="/Images/user2.png"
-            style={{
-              width: "50px",
-              height: "auto",
-              cursor: "pointer",
-              paddingLeft: "20%",
-              paddingRight: "20%",
-            }}
-            alt=""
-          ></motion.img>
-        </a>
-        <motion.img
-          src="/Images/pixelArrow.png"
-          ref={arrowRef}
-          alt=""
-          animate={{ rotate: isOpen ? 0 : 180 }}
-          onClick={() => setIsOpen((prev) => !prev)}
-          style={{
-            width: "35px",
-            height: "auto",
-            cursor: "pointer",
-            marginLeft: "25%",
-          }}
         />
+
+        <Link to="/about" className={styles.about} aria-label="Over mij">
+          <img src="/Images/user2.png" className={styles.user} alt="" />
+        </Link>
+
+        <button
+          type="button"
+          className={styles.toggle}
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? "Sluit menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          <motion.img
+            src="/Images/pixelArrow.png"
+            alt=""
+            className={styles.arrow}
+            animate={{ rotate: isOpen ? 0 : 180 }}
+          />
+        </button>
+
         <DropdownMenu isVisible={isOpen} />
-      </motion.div>
+      </div>
     </nav>
   );
 };
